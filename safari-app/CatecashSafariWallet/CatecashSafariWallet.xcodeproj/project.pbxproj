@@ -1,0 +1,621 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A8DD81F230B755D500D38A71 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DD81F130B755D500D38A71 /* AppDelegate.swift */; };
+		A8DD81F630B755D500D38A71 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = A8DD81F430B755D500D38A71 /* Main.html */; };
+		A8DD81F830B755D500D38A71 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = A8DD81F730B755D500D38A71 /* Icon.png */; };
+		A8DD81FA30B755D500D38A71 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = A8DD81F930B755D500D38A71 /* Style.css */; };
+		A8DD81FC30B755D500D38A71 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = A8DD81FB30B755D500D38A71 /* Script.js */; };
+		A8DD81FE30B755D500D38A71 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DD81FD30B755D500D38A71 /* ViewController.swift */; };
+		A8DD820130B755D500D38A71 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A8DD81FF30B755D500D38A71 /* Main.storyboard */; };
+		A8DD820330B755D600D38A71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A8DD820230B755D600D38A71 /* Assets.xcassets */; };
+		A8DD820A30B755D600D38A71 /* CatecashSafariWallet Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A8DD820930B755D600D38A71 /* CatecashSafariWallet Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A8DD820F30B755D600D38A71 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DD820E30B755D600D38A71 /* SafariWebExtensionHandler.swift */; };
+		A8DD822230B755D700D38A71 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = A8DD821B30B755D700D38A71 /* popup.js */; };
+		A8DD822330B755D700D38A71 /* NOBLE-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A8DD821C30B755D700D38A71 /* NOBLE-LICENSE.txt */; };
+		A8DD822430B755D700D38A71 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = A8DD821D30B755D700D38A71 /* popup.html */; };
+		A8DD822530B755D700D38A71 /* catecash_browser_engine.wasm in Resources */ = {isa = PBXBuildFile; fileRef = A8DD821E30B755D700D38A71 /* catecash_browser_engine.wasm */; };
+		A8DD822630B755D700D38A71 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = A8DD821F30B755D700D38A71 /* icons */; };
+		A8DD822730B755D700D38A71 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A8DD822030B755D700D38A71 /* manifest.json */; };
+		A8DD822830B755D700D38A71 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = A8DD822130B755D700D38A71 /* popup.css */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A8DD820B30B755D600D38A71 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A8DD81E630B755D500D38A71 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A8DD820830B755D600D38A71;
+			remoteInfo = "CatecashSafariWallet Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A8DD821630B755D600D38A71 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A8DD820A30B755D600D38A71 /* CatecashSafariWallet Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A8DD81EE30B755D500D38A71 /* CatecashSafariWallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CatecashSafariWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8DD81F130B755D500D38A71 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A8DD81F530B755D500D38A71 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		A8DD81F730B755D500D38A71 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		A8DD81F930B755D500D38A71 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		A8DD81FB30B755D500D38A71 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		A8DD81FD30B755D500D38A71 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		A8DD820030B755D500D38A71 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		A8DD820230B755D600D38A71 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A8DD820430B755D600D38A71 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A8DD820930B755D600D38A71 /* CatecashSafariWallet Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "CatecashSafariWallet Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8DD820E30B755D600D38A71 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		A8DD821030B755D600D38A71 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A8DD821B30B755D700D38A71 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = Resources/popup.js; sourceTree = "<group>"; };
+		A8DD821C30B755D700D38A71 /* NOBLE-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = "NOBLE-LICENSE.txt"; path = "Resources/NOBLE-LICENSE.txt"; sourceTree = "<group>"; };
+		A8DD821D30B755D700D38A71 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = Resources/popup.html; sourceTree = "<group>"; };
+		A8DD821E30B755D700D38A71 /* catecash_browser_engine.wasm */ = {isa = PBXFileReference; lastKnownFileType = file; name = catecash_browser_engine.wasm; path = Resources/catecash_browser_engine.wasm; sourceTree = "<group>"; };
+		A8DD821F30B755D700D38A71 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = Resources/icons; sourceTree = "<group>"; };
+		A8DD822030B755D700D38A71 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
+		A8DD822130B755D700D38A71 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = popup.css; path = Resources/popup.css; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A8DD81EB30B755D500D38A71 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8DD820630B755D600D38A71 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A8DD81E530B755D500D38A71 = {
+			isa = PBXGroup;
+			children = (
+				A8DD81F030B755D500D38A71 /* CatecashSafariWallet */,
+				A8DD820D30B755D600D38A71 /* CatecashSafariWallet Extension */,
+				A8DD81EF30B755D500D38A71 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A8DD81EF30B755D500D38A71 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A8DD81EE30B755D500D38A71 /* CatecashSafariWallet.app */,
+				A8DD820930B755D600D38A71 /* CatecashSafariWallet Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A8DD81F030B755D500D38A71 /* CatecashSafariWallet */ = {
+			isa = PBXGroup;
+			children = (
+				A8DD81F130B755D500D38A71 /* AppDelegate.swift */,
+				A8DD81FD30B755D500D38A71 /* ViewController.swift */,
+				A8DD81FF30B755D500D38A71 /* Main.storyboard */,
+				A8DD820230B755D600D38A71 /* Assets.xcassets */,
+				A8DD820430B755D600D38A71 /* Info.plist */,
+				A8DD81F330B755D500D38A71 /* Resources */,
+			);
+			path = CatecashSafariWallet;
+			sourceTree = "<group>";
+		};
+		A8DD81F330B755D500D38A71 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A8DD81F430B755D500D38A71 /* Main.html */,
+				A8DD81F730B755D500D38A71 /* Icon.png */,
+				A8DD81F930B755D500D38A71 /* Style.css */,
+				A8DD81FB30B755D500D38A71 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A8DD820D30B755D600D38A71 /* CatecashSafariWallet Extension */ = {
+			isa = PBXGroup;
+			children = (
+				A8DD821A30B755D700D38A71 /* Resources */,
+				A8DD820E30B755D600D38A71 /* SafariWebExtensionHandler.swift */,
+				A8DD821030B755D600D38A71 /* Info.plist */,
+			);
+			path = "CatecashSafariWallet Extension";
+			sourceTree = "<group>";
+		};
+		A8DD821A30B755D700D38A71 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A8DD821B30B755D700D38A71 /* popup.js */,
+				A8DD821C30B755D700D38A71 /* NOBLE-LICENSE.txt */,
+				A8DD821D30B755D700D38A71 /* popup.html */,
+				A8DD821E30B755D700D38A71 /* catecash_browser_engine.wasm */,
+				A8DD821F30B755D700D38A71 /* icons */,
+				A8DD822030B755D700D38A71 /* manifest.json */,
+				A8DD822130B755D700D38A71 /* popup.css */,
+			);
+			name = Resources;
+			path = "CatecashSafariWallet Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A8DD81ED30B755D500D38A71 /* CatecashSafariWallet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A8DD821730B755D600D38A71 /* Build configuration list for PBXNativeTarget "CatecashSafariWallet" */;
+			buildPhases = (
+				A8DD81EA30B755D500D38A71 /* Sources */,
+				A8DD81EB30B755D500D38A71 /* Frameworks */,
+				A8DD81EC30B755D500D38A71 /* Resources */,
+				A8DD821630B755D600D38A71 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A8DD820C30B755D600D38A71 /* PBXTargetDependency */,
+			);
+			name = CatecashSafariWallet;
+			packageProductDependencies = (
+			);
+			productName = CatecashSafariWallet;
+			productReference = A8DD81EE30B755D500D38A71 /* CatecashSafariWallet.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A8DD820830B755D600D38A71 /* CatecashSafariWallet Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A8DD821330B755D600D38A71 /* Build configuration list for PBXNativeTarget "CatecashSafariWallet Extension" */;
+			buildPhases = (
+				A8DD820530B755D600D38A71 /* Sources */,
+				A8DD820630B755D600D38A71 /* Frameworks */,
+				A8DD820730B755D600D38A71 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "CatecashSafariWallet Extension";
+			packageProductDependencies = (
+			);
+			productName = "CatecashSafariWallet Extension";
+			productReference = A8DD820930B755D600D38A71 /* CatecashSafariWallet Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A8DD81E630B755D500D38A71 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					A8DD81ED30B755D500D38A71 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					A8DD820830B755D600D38A71 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = A8DD81E930B755D500D38A71 /* Build configuration list for PBXProject "CatecashSafariWallet" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A8DD81E530B755D500D38A71;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A8DD81EF30B755D500D38A71 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A8DD81ED30B755D500D38A71 /* CatecashSafariWallet */,
+				A8DD820830B755D600D38A71 /* CatecashSafariWallet Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A8DD81EC30B755D500D38A71 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8DD81F830B755D500D38A71 /* Icon.png in Resources */,
+				A8DD820130B755D500D38A71 /* Main.storyboard in Resources */,
+				A8DD81FC30B755D500D38A71 /* Script.js in Resources */,
+				A8DD81F630B755D500D38A71 /* Main.html in Resources */,
+				A8DD820330B755D600D38A71 /* Assets.xcassets in Resources */,
+				A8DD81FA30B755D500D38A71 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8DD820730B755D600D38A71 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8DD822230B755D700D38A71 /* popup.js in Resources */,
+				A8DD822830B755D700D38A71 /* popup.css in Resources */,
+				A8DD822430B755D700D38A71 /* popup.html in Resources */,
+				A8DD822530B755D700D38A71 /* catecash_browser_engine.wasm in Resources */,
+				A8DD822630B755D700D38A71 /* icons in Resources */,
+				A8DD822730B755D700D38A71 /* manifest.json in Resources */,
+				A8DD822330B755D700D38A71 /* NOBLE-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A8DD81EA30B755D500D38A71 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8DD81FE30B755D500D38A71 /* ViewController.swift in Sources */,
+				A8DD81F230B755D500D38A71 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8DD820530B755D600D38A71 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8DD820F30B755D600D38A71 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A8DD820C30B755D600D38A71 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A8DD820830B755D600D38A71 /* CatecashSafariWallet Extension */;
+			targetProxy = A8DD820B30B755D600D38A71 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A8DD81F430B755D500D38A71 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A8DD81F530B755D500D38A71 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		A8DD81FF30B755D500D38A71 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A8DD820030B755D500D38A71 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A8DD821130B755D600D38A71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A8DD821230B755D600D38A71 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A8DD821430B755D600D38A71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CatecashSafariWallet Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "CatecashSafariWallet Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.catecash.wallet.safari.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A8DD821530B755D600D38A71 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CatecashSafariWallet Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "CatecashSafariWallet Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.catecash.wallet.safari.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A8DD821830B755D600D38A71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CatecashSafariWallet/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CatecashSafariWallet;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.catecash.wallet.safari;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A8DD821930B755D600D38A71 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CatecashSafariWallet/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CatecashSafariWallet;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.catecash.wallet.safari;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A8DD81E930B755D500D38A71 /* Build configuration list for PBXProject "CatecashSafariWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8DD821130B755D600D38A71 /* Debug */,
+				A8DD821230B755D600D38A71 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A8DD821330B755D600D38A71 /* Build configuration list for PBXNativeTarget "CatecashSafariWallet Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8DD821430B755D600D38A71 /* Debug */,
+				A8DD821530B755D600D38A71 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A8DD821730B755D600D38A71 /* Build configuration list for PBXNativeTarget "CatecashSafariWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8DD821830B755D600D38A71 /* Debug */,
+				A8DD821930B755D600D38A71 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A8DD81E630B755D500D38A71 /* Project object */;
+}
