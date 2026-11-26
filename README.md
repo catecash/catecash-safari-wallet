@@ -1,8 +1,8 @@
 # Catecash Safari Wallet (alpha)
 
-Manifest V3 Safari extension for one transparent Catecash account. It receives on devnet, testnet, and the current mainnet candidate. It builds, reviews, signs, and broadcasts devnet and testnet sends. Mainnet sending is disabled.
+Manifest V3 Safari extension with independent transparent and Ironwood shielded Catecash accounts. It receives and sends on devnet, testnet, and the current mainnet candidate. Transactions and Ironwood proofs are built in the extension; only signed bytes are broadcast through the selected network gateway.
 
-The private key is encrypted in browser local storage with AES-256-GCM; PBKDF2-SHA256 uses 600,000 iterations and a random salt. The password and decrypted key remain in the popup session. This browser wallet has its own password and key. Export an encrypted backup immediately and test restoration in a clean browser profile.
+The transparent key and Ironwood seed are encrypted together in browser local storage with AES-256-GCM and PBKDF2-SHA256. Scanned Ironwood notes and witnesses are separately encrypted with a key derived from that seed. An older wallet gains a new Ironwood seed when unlocked; download a fresh encrypted backup before shielding to the plugin account. Keep its password separately and test restoration in a clean browser profile.
 
 ## Build and load
 
@@ -20,13 +20,13 @@ On macOS, open Safari Settings → Developer → **Add Temporary Extension**, th
 
 There are no content scripts, injected providers, dapp connection permissions, analytics, or relay calls.
 
-## Limits and network access
+## Features and limits
 
-Shielded accounts are not supported. CateScan is read only and reports transparent activity. Mainnet network and address parameters are still candidate values. This alpha is not a production audited wallet. Devnet uses the local HTTP gateway at `127.0.0.1:34777`; testnet uses `https://plugin-wallet-test.catecash.com`. The gateway accepts signed transaction bytes only and checks the expected network and genesis. RPC and explorer services see queried addresses.
+The wallet can shield one mature mining reward at a time to its own Ironwood account or an external Ironwood address. It locally scans blocks, maintains note witnesses, and sends from one confirmed Ironwood note to a transparent or Ironwood recipient. Combining multiple notes in one send requires a later update. CateScan reports only transparent activity; the extension shows its locally scanned shielded balance separately. This is an alpha build, not a production audited wallet. A live mainnet shield and send have not been exercised as part of this change.
 
-The gateway implementation is copied here to keep this repository independently buildable. Its broadcast route accepts browser extension origin schemes; an Origin header is a browser boundary, not client authentication. The deployed testnet gateway must run this updated version for Safari broadcasts.
+Devnet uses the local HTTP gateway at `127.0.0.1:34777`, testnet uses `https://plugin-wallet-test.catecash.com`, and mainnet uses `https://wallet.catecash.com`. The gateway verifies chain and genesis and returns public chain data for scanning. It receives no private key or unsigned transaction. RPC and explorer services see queried transparent addresses. The gateway implementation is copied here so this repository remains independently buildable. Its broadcast route accepts browser extension origins; an Origin header is a browser boundary, not client authentication.
 
-The Catecash account is a single transparent key, not a Zcash-style seed wallet. Backups from earlier two-key versions can still be restored; this extension uses only the Catecash key.
+The transparent WIF does not recover Ironwood funds. Restore the encrypted backup, which contains the independent Ironwood seed and scan checkpoint.
 
 ## Source and license
 
