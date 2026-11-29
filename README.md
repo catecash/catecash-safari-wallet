@@ -1,5 +1,7 @@
 # Catecash Safari Wallet (alpha)
 
+[Get started with Codex](CODEX.md): installation, credentials, launch, and monitoring.
+
 Manifest V3 Safari extension with independent transparent and Ironwood shielded Catecash accounts. It receives and sends on devnet, testnet, and the current mainnet candidate. Transactions and Ironwood proofs are built in the extension; only signed bytes are broadcast through the selected network gateway.
 
 The transparent key and Ironwood seed are encrypted together in browser local storage with AES-256-GCM and PBKDF2-SHA256. Scanned Ironwood notes and witnesses are separately encrypted with a key derived from that seed. An older wallet gains a new Ironwood seed when unlocked; download a fresh encrypted backup before shielding to the plugin account. Keep its password separately and test restoration in a clean browser profile.
