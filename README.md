@@ -1,6 +1,6 @@
 # Catecash Safari Wallet (alpha)
 
-Manifest V3 Safari extension for one transparent Catecash account. It receives on devnet, testnet, and the current mainnet candidate. It builds, reviews, signs, and broadcasts devnet and testnet sends. Mainnet sending is disabled.
+Manifest V3 Safari extension for one transparent Catecash account. It can receive, build, review, sign, and broadcast transparent sends on Mainnet, Testnet, and DevNet.
 
 The private key is encrypted in browser local storage with AES-256-GCM; PBKDF2-SHA256 uses 600,000 iterations and a random salt. The password and decrypted key remain in the popup session. This browser wallet has its own password and key. Export an encrypted backup immediately and test restoration in a clean browser profile.
 
@@ -10,6 +10,8 @@ Requires Node.js 22 or later.
 
 ```sh
 npm ci
+mkdir -p engine/pkg
+cp dist/catecash_browser_engine.wasm engine/pkg/
 npm run build
 npm test
 ```
@@ -22,7 +24,7 @@ There are no content scripts, injected providers, dapp connection permissions, a
 
 ## Limits and network access
 
-Shielded accounts are not supported. CateScan is read only and reports transparent activity. Mainnet network and address parameters are still candidate values. This alpha is not a production audited wallet. Devnet uses the local HTTP gateway at `127.0.0.1:34777`; testnet uses `https://plugin-wallet-test.catecash.com`. The gateway accepts signed transaction bytes only and checks the expected network and genesis. RPC and explorer services see queried addresses.
+Shielded accounts are not supported. CateScan is read only and reports transparent activity. This alpha has yet to receive a production security audit. Mainnet sends use the hosted gateway at `https://wallet.catecash.com`. Devnet uses the local HTTP gateway at `127.0.0.1:34777`; testnet uses `https://plugin-wallet-test.catecash.com`. The gateway accepts signed transaction bytes only and checks the expected network and genesis. RPC and explorer services see queried addresses.
 
 The gateway implementation is copied here to keep this repository independently buildable. Its broadcast route accepts browser extension origin schemes; an Origin header is a browser boundary, not client authentication. The deployed testnet gateway must run this updated version for Safari broadcasts.
 
