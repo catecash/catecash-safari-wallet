@@ -33,3 +33,15 @@ The Catecash account is a single transparent key, not a Zcash-style seed wallet.
 ## Source and license
 
 Ported from [`catecash-chrome-wallet`](https://github.com/catecash/catecash-chrome-wallet). Catecash address derivation uses bundled MIT-licensed noble code; see `NOBLE-LICENSE.txt`.
+
+## DevNet CATE-20
+
+Select Catecash DevNet in the CATE asset detail. Open **Send** and choose
+**CATE-20 tokens** to view your token holdings and select a token. Enter the
+recipient’s DevNet transparent address and the token amount. Review the
+network, recipient, amount and CATE fee before confirming.
+
+Token transfers use the hosted DevNet wallet gateway and the token indexer.
+The fee needs confirmed transparent CATE from a regular transfer. The wallet
+waits for pending token transactions to settle before reusing an account
+nonce. The existing native CATE routes also support their prior gateways.

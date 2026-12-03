@@ -1411,7 +1411,7 @@
   var CATE_NETWORKS = Object.freeze({
     mainnet: { label: "Mainnet", chain: "catecash-mainnet", genesis: "050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323", explorer: "https://scan.catecash.com", gateway: "https://wallet.catecash.com" },
     testnet: { label: "Testnet", chain: "catecash-testnet", genesis: "15999c77e978a180c2f3fe2ec8478f8123e5c923f20bedaaf1b156fc38c4dda2", explorer: "https://scan-testnet.catecash.com", gateway: "https://plugin-wallet-test.catecash.com" },
-    devnet: { label: "Devnet", chain: "catecash-devnet", genesis: "6b9c4d783359202111571c123309b2c0511d1bf9036f74dee4921f04e1f0a9cf", explorer: "https://scan-devnet.catecash.com", gateway: "http://127.0.0.1:34777" }
+    devnet: { label: "Devnet", chain: "catecash-devnet", genesis: "6b9c4d783359202111571c123309b2c0511d1bf9036f74dee4921f04e1f0a9cf", explorer: "https://scan-devnet.catecash.com", gateway: "http://127.0.0.1:34777", tokenGateway: "https://scan-devnet.catecash.com/api/browser-wallet" }
   });
   function formatUnits(raw, places) {
     if (!/^(0|[1-9]\d*)$/.test(String(raw))) throw new Error("Invalid balance from network.");
@@ -1482,20 +1482,31 @@
   }
 
   // src/cate-gateway.js
-  function gatewayNetwork(network2) {
+  function gatewayNetwork(network2, token) {
     if (!Object.hasOwn(CATE_NETWORKS, network2)) throw new Error("Unknown Catecash network.");
-    return CATE_NETWORKS[network2];
+    const expected = CATE_NETWORKS[network2];
+    if (!token) return expected;
+    if (!expected.tokenGateway) throw new Error("CATE-20 requires the DevNet gateway.");
+    return { ...expected, gateway: expected.tokenGateway };
   }
   function assertNetwork(data, expected) {
     if (data?.chain !== expected.chain || data?.genesis !== expected.genesis || !Number.isSafeInteger(data.height) || data.height < 1) throw new Error("Gateway has the wrong Catecash chain.");
     return data;
   }
   async function json(response) {
-    if (!response.ok) throw new Error("Catecash gateway is unavailable.");
+    if (!response.ok) {
+      const error = new Error(response.status === 422 ? "The Catecash node rejected the transaction." : "Catecash gateway is unavailable.");
+      error.status = response.status;
+      throw error;
+    }
     return response.json();
   }
-  async function spendableUtxos(network2, address) {
-    const expected = gatewayNetwork(network2);
+  async function gatewayStatus(network2, token = false) {
+    const expected = gatewayNetwork(network2, token);
+    return assertNetwork(await json(await fetch(expected.gateway + "/status", { cache: "no-store" })), expected);
+  }
+  async function spendableUtxos(network2, address, token = false) {
+    const expected = gatewayNetwork(network2, token);
     const url = expected.gateway;
     const [status, data] = await Promise.all([
       fetch(url + "/status").then(json),
@@ -1506,8 +1517,8 @@
     if (data.address !== address || !Array.isArray(data.utxos) || Math.abs(status.height - data.height) > 2) throw new Error("Gateway returned inconsistent UTXOs.");
     return data;
   }
-  async function broadcastCate(network2, rawHex) {
-    const expected = gatewayNetwork(network2);
+  async function broadcastCate(network2, rawHex, token = false) {
+    const expected = gatewayNetwork(network2, token);
     const result = await json(await fetch(expected.gateway + "/broadcast", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -1518,8 +1529,57 @@
     return result.txid;
   }
 
+  // src/cate20.js
+  var EXPLORER = CATE_NETWORKS.devnet.explorer;
+  var MAX_AMOUNT = (1n << 128n) - 1n;
+  var MAX_NONCE = (1n << 64n) - 1n;
+  var TICKER = /^[a-z0-9]{1,8}$/;
+  function uint(text, max) {
+    return typeof text === "string" && /^(0|[1-9]\d{0,38})$/.test(text) && BigInt(text) <= max;
+  }
+  async function tokenAccount(address, fetchImpl = fetch) {
+    const response = await fetchImpl(EXPLORER + "/api/tokens/" + encodeURIComponent(address), { cache: "no-store" });
+    if (!response.ok) throw new Error("The DevNet token indexer is unavailable.");
+    const account = await response.json();
+    if (account?.network !== "devnet" || account.address !== address || !Number.isSafeInteger(account.scannedHeight) || account.scannedHeight < 1 || !Number.isSafeInteger(account.tip) || account.tip < account.scannedHeight || !uint(account.nextNonce, MAX_NONCE) || !Array.isArray(account.tokens)) {
+      throw new Error("The indexer returned invalid DevNet token data.");
+    }
+    const tickers = /* @__PURE__ */ new Set();
+    for (const token of account.tokens) {
+      if (typeof token?.ticker !== "string" || !TICKER.test(token.ticker) || tickers.has(token.ticker) || !uint(token.amount, MAX_AMOUNT) || token.amount === "0" || !Number.isInteger(token.decimals) || token.decimals < 0 || token.decimals > 18) {
+        throw new Error("The indexer returned invalid token balances.");
+      }
+      tickers.add(token.ticker);
+    }
+    return account;
+  }
+  function tokenAmount(text, decimals) {
+    if (!/^(0|[1-9]\d{0,38})(\.\d{1,18})?$/.test(text)) throw new Error("Enter a valid token amount.");
+    const [whole, fraction = ""] = text.split(".");
+    if (fraction.length > decimals) throw new Error(`This token supports up to ${decimals} decimal places.`);
+    const units = BigInt(whole) * 10n ** BigInt(decimals) + BigInt(fraction.padEnd(decimals, "0") || "0");
+    if (units <= 0n || units > MAX_AMOUNT) throw new Error("Enter a positive amount within the token range.");
+    return units.toString();
+  }
+  function assertFreshTokenAccount(account, chainHeight) {
+    if (account.scannedHeight < account.tip || Math.abs(account.scannedHeight - chainHeight) > 2) {
+      throw new Error("The DevNet token indexer is catching up. Refresh before sending.");
+    }
+  }
+  async function tokenTransactionMined(txid, fetchImpl = fetch) {
+    const response = await fetchImpl(EXPLORER + "/api/tx/" + encodeURIComponent(txid), { cache: "no-store" });
+    if (response.status === 404) return false;
+    if (!response.ok) throw new Error("The DevNet transaction status is unavailable.");
+    const transaction = await response.json();
+    if (transaction?.txid !== txid || !Number.isSafeInteger(transaction.confirmations)) {
+      throw new Error("The explorer returned invalid transaction status.");
+    }
+    return transaction.confirmations > 0;
+  }
+
   // src/popup.js
   var $2 = (id) => document.getElementById(id);
+  var storage = (globalThis.browser ?? globalThis.chrome).storage.local;
   var screens = ["home", "asset", "send", "review", "receive", "settings"];
   var titles = { home: "Catecash", asset: "Catecash", send: "Send", review: "Review send", receive: "Receive", settings: "Settings" };
   var vault = null;
@@ -1551,6 +1611,9 @@
       const resolve = reviewResolver;
       reviewResolver = null;
       resolve(false);
+    }
+    if ((currentScreen === "send" || currentScreen === "review") && screen !== "send" && screen !== "review") {
+      sendSelection += 1;
     }
     currentScreen = screen;
     for (const name of screens) $2("screen-" + name).hidden = name !== screen;
@@ -1590,17 +1653,82 @@
     $2("detail-address").textContent = addresses.cateAddress;
     $2("cate-row-network").textContent = CATE_NETWORKS[network].label;
   }
+  var sendAsset;
+  var sendSelection = 0;
+  function chooseSendAsset(asset) {
+    const selected = network === "devnet" ? asset : "cate";
+    if (sendAsset !== selected) sendSelection += 1;
+    sendAsset = selected;
+    $2("send-title").textContent = network === "devnet" ? "Send" : "Send CATE";
+    $2("send-picker").hidden = Boolean(selected);
+    $2("change-send-asset").hidden = network !== "devnet" || !selected;
+    $2("send-cate-network").hidden = selected !== "cate";
+    $2("cate-send-form").hidden = selected !== "cate";
+    $2("cate20-panel").hidden = selected !== "tokens";
+  }
+  function captureSendContext() {
+    const wallet = secrets;
+    const selection = sendSelection;
+    return () => wallet === secrets && selection === sendSelection && currentScreen === "send";
+  }
   function updateSendForm() {
     $2("send-network-note").textContent = "Catecash " + CATE_NETWORKS[network].label + " \xB7 transparent";
+    chooseSendAsset(void 0);
+  }
+  function pendingTokenKey(address) {
+    return "cate20Pending:" + address;
+  }
+  async function tokenSnapshot(address) {
+    const key = pendingTokenKey(address);
+    const [account, saved] = await Promise.all([tokenAccount(address), storage.get(key)]);
+    const pending = saved[key];
+    if (!pending) return { account };
+    if (account.scannedHeight === account.tip && (BigInt(account.nextNonce) > BigInt(pending.nonce) || account.scannedHeight > pending.expiry)) {
+      const mined = await tokenTransactionMined(pending.txid);
+      await storage.remove(key);
+      const message = mined ? "The CATE transaction is mined. Token balances are refreshed." : "The previous token request is no longer pending.";
+      return { account, message };
+    }
+    return { account, pending };
+  }
+  async function refreshTokens() {
+    if (network !== "devnet" || !secrets || !addresses) return;
+    const address = addresses.cateAddress;
+    const form = $2("cate20-send-form");
+    const select = $2("cate20-ticker");
+    const status = $2("cate20-status");
+    const selection = select.value;
+    form.hidden = true;
+    if (!navigator.locks) {
+      status.textContent = "This browser cannot coordinate CATE-20 transfers across wallet popups.";
+      return;
+    }
+    status.textContent = "Loading DevNet tokens\u2026";
+    try {
+      const { account, pending, message } = await navigator.locks.request(
+        pendingTokenKey(address),
+        () => tokenSnapshot(address)
+      );
+      if (network !== "devnet" || address !== addresses?.cateAddress) return;
+      select.replaceChildren(...account.tokens.map((token) => new Option(
+        token.ticker.toUpperCase() + " \xB7 " + formatUnits(token.amount, token.decimals),
+        token.ticker
+      )));
+      if (account.tokens.some((token) => token.ticker === selection)) select.value = selection;
+      form.hidden = Boolean(pending) || !account.tokens.length;
+      status.textContent = pending ? `Pending transaction ${pending.txid}` : message ?? (account.tokens.length ? "" : "This wallet has no DevNet tokens.");
+    } catch (error) {
+      if (network === "devnet" && address === addresses?.cateAddress) status.textContent = error.message;
+    }
   }
   function updateReceive() {
     if (!addresses) return;
     $2("receive-network").textContent = "Catecash " + CATE_NETWORKS[network].label;
     $2("receive-address").textContent = addresses.cateAddress;
   }
-  function reviewTransfer({ amount, to, networkName, fee, inputs }) {
+  function reviewTransfer({ amount, ticker = "CATE", to, networkName, fee, inputs }) {
     if (!secrets || currentScreen !== "send") return Promise.resolve(false);
-    $2("review-amount").textContent = amount + " CATE";
+    $2("review-amount").textContent = amount + " " + ticker;
     $2("review-network").textContent = networkName;
     $2("review-to").textContent = to;
     $2("review-fee").textContent = fee;
@@ -1649,7 +1777,7 @@
       if (vault) throw new Error("A wallet already exists.");
       const created = await createAccounts();
       const encrypted = await encryptVault(created, password);
-      await (globalThis.browser ?? globalThis.chrome).storage.local.set({ vault: encrypted, cateNetwork: network });
+      await storage.set({ vault: encrypted, cateNetwork: network });
       vault = encrypted;
       $2("create-password").value = "";
       $2("confirm-password").value = "";
@@ -1683,7 +1811,7 @@
       const opened = await decryptVault(candidate, password);
       await accountAddresses(opened, network);
       if (vault && !confirm("Replace this browser\u2019s existing wallet with the imported backup? Save its backup first.")) return;
-      await (globalThis.browser ?? globalThis.chrome).storage.local.set({ vault: candidate, cateNetwork: network });
+      await storage.set({ vault: candidate, cateNetwork: network });
       vault = candidate;
       await enterWallet(opened);
     });
@@ -1700,19 +1828,34 @@
     $2("keys").textContent = "";
     $2("keys").hidden = true;
     $2("cate-balance").textContent = "\u2014";
+    chooseSendAsset(void 0);
     currentScreen = "home";
     view("locked");
     notice("Wallet locked.");
   });
   $2("refresh").addEventListener("click", (event) => run(event.currentTarget, refresh));
   $2("back").addEventListener("click", () => navigate(currentScreen === "review" ? "send" : currentScreen === "asset" ? "home" : "home"));
-  document.querySelectorAll("[data-screen]").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.screen)));
+  document.querySelectorAll("[data-screen]").forEach((button) => button.addEventListener("click", () => {
+    if (button.dataset.screen === "send" && currentScreen !== "send") chooseSendAsset(void 0);
+    navigate(button.dataset.screen);
+  }));
+  document.querySelectorAll("[data-send-choice]").forEach((button) => button.addEventListener("click", () => {
+    const asset = button.dataset.sendChoice;
+    chooseSendAsset(asset);
+    $2("change-send-asset").focus();
+    if (asset === "tokens") void refreshTokens();
+  }));
+  $2("change-send-asset").addEventListener("click", () => {
+    const previous = sendAsset;
+    chooseSendAsset(void 0);
+    document.querySelector('[data-send-choice="' + previous + '"]')?.focus();
+  });
   document.querySelectorAll("[data-asset]").forEach((button) => button.addEventListener("click", () => {
     updateDetail();
     navigate("asset");
   }));
   $2("asset-send").addEventListener("click", () => {
-    updateSendForm();
+    chooseSendAsset("cate");
     navigate("send");
   });
   $2("asset-receive").addEventListener("click", () => {
@@ -1724,7 +1867,7 @@
   $2("cate-network").addEventListener("change", (event) => run(event.currentTarget, async () => {
     network = $2("cate-network").value;
     if (!CATE_NETWORKS[network]) throw new Error("Unknown network.");
-    await (globalThis.browser ?? globalThis.chrome).storage.local.set({ cateNetwork: network });
+    await storage.set({ cateNetwork: network });
     addresses = await accountAddresses(secrets, network);
     $2("cate-balance").textContent = "Loading\u2026";
     updateSendForm();
@@ -1760,11 +1903,14 @@
     event.preventDefault();
     run(event.submitter, async () => {
       if (!secrets) throw new Error("Unlock the wallet before sending.");
+      const active = captureSendContext();
       const sendNetwork = network, sourceAddress = addresses.cateAddress, secretHex = secrets.cateKey;
+      const isCurrent = () => active() && network === sendNetwork && addresses?.cateAddress === sourceAddress;
       const to = $2("cate-send-to").value.trim();
       const amount = cateAtoms($2("cate-send-amount").value.trim());
       const data = await spendableUtxos(sendNetwork, sourceAddress);
       const sign = await loadSigner();
+      if (!isCurrent()) return;
       const transaction = sign({ network: sendNetwork, secret_hex: secretHex, destination: to, amount, tip_height: data.height, utxos: data.utxos });
       const approved = await reviewTransfer({
         amount: formatUnits(amount, 8),
@@ -1773,6 +1919,7 @@
         fee: formatUnits(transaction.fee, 8) + " CATE",
         inputs: transaction.input_count
       });
+      if (!isCurrent()) return;
       if (!approved) {
         notice("Catecash transaction canceled.");
         return;
@@ -1782,6 +1929,83 @@
       navigate("home");
       await refresh();
       notice(`Catecash ${sendNetwork} transaction submitted: ${txid}`);
+    });
+  });
+  $2("cate20-refresh").addEventListener("click", (event) => run(event.currentTarget, refreshTokens));
+  $2("cate20-send-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    run(event.submitter, async () => {
+      if (!secrets || network !== "devnet") throw new Error("Unlock the wallet on DevNet to send a token.");
+      const active = captureSendContext();
+      const address = addresses.cateAddress;
+      const isCurrent = () => active() && network === "devnet" && addresses?.cateAddress === address;
+      const secretHex = secrets.cateKey;
+      const key = pendingTokenKey(address);
+      const ticker = $2("cate20-ticker").value;
+      const to = $2("cate20-recipient").value.trim();
+      const text = $2("cate20-amount").value.trim();
+      if (!navigator.locks) throw new Error("This browser cannot coordinate CATE-20 transfers.");
+      await navigator.locks.request(key, async () => {
+        if (!isCurrent()) return;
+        const [{ account, pending }, spendable] = await Promise.all([
+          tokenSnapshot(address),
+          spendableUtxos("devnet", address, true)
+        ]);
+        if (pending) throw new Error("Wait for the pending token transaction to settle.");
+        assertFreshTokenAccount(account, spendable.height);
+        const balance = account.tokens.find((token) => token.ticker === ticker);
+        if (!balance) throw new Error("The selected token is no longer available.");
+        const amount = tokenAmount(text, balance.decimals);
+        if (BigInt(amount) > BigInt(balance.amount)) throw new Error("The amount exceeds the token balance.");
+        const utxos = spendable.utxos.filter((utxo) => utxo.coinbase === false);
+        if (!utxos.length) throw new Error("The network fee needs confirmed transparent CATE from a regular transfer.");
+        const nonce = account.nextNonce;
+        const sign = await loadSigner();
+        if (!isCurrent()) return;
+        const transaction = sign({
+          network: "devnet",
+          secret_hex: secretHex,
+          destination: to,
+          amount,
+          tip_height: spendable.height,
+          utxos,
+          token: { ticker, nonce }
+        });
+        if (!/^[0-9a-f]{64}$/.test(transaction.txid)) throw new Error("The signer returned an invalid transaction ID.");
+        const approved = await reviewTransfer({
+          amount: formatUnits(amount, balance.decimals),
+          ticker: ticker.toUpperCase(),
+          to,
+          networkName: "Catecash DevNet",
+          fee: formatUnits(transaction.fee, 8) + " CATE",
+          inputs: transaction.input_count
+        });
+        if (!approved || !isCurrent()) return;
+        const [latest, tip] = await Promise.all([tokenAccount(address), gatewayStatus("devnet", true)]);
+        if (!isCurrent()) return;
+        assertFreshTokenAccount(latest, tip.height);
+        const currentBalance = latest.tokens.find((token) => token.ticker === ticker);
+        if (latest.nextNonce !== nonce || currentBalance?.decimals !== balance.decimals || BigInt(currentBalance.amount) < BigInt(amount) || tip.height >= transaction.expiry_height) {
+          throw new Error("The token account or chain tip changed during review. Refresh and try again.");
+        }
+        await storage.set({ [key]: { txid: transaction.txid, nonce, expiry: transaction.expiry_height } });
+        if (!isCurrent()) {
+          await storage.remove(key);
+          return;
+        }
+        let txid;
+        try {
+          txid = await broadcastCate("devnet", transaction.raw_hex, true);
+        } catch (error) {
+          if (error.status === 422) await storage.remove(key);
+          throw error;
+        }
+        if (txid !== transaction.txid) throw new Error("The gateway returned an unexpected transaction ID.");
+        $2("cate20-send-form").reset();
+        notice(`Token transaction submitted: ${txid}`);
+      }).finally(() => {
+        void refreshTokens();
+      });
     });
   });
   $2("download-backup").addEventListener("click", () => {
@@ -1803,7 +2027,7 @@ ${await cateWif(secrets, network)}`;
   }));
   (async () => {
     try {
-      const saved = await (globalThis.browser ?? globalThis.chrome).storage.local.get(["vault", "cateNetwork"]);
+      const saved = await storage.get(["vault", "cateNetwork"]);
       vault = saved.vault ?? null;
       network = CATE_NETWORKS[saved.cateNetwork] ? saved.cateNetwork : "testnet";
       view(vault ? "locked" : "setup");
